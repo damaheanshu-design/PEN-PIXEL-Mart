@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEN & PIXEL Mart | Hobby & Tech Hub</title>
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-green: #39ff14;
+            --dark-bg: #0d0d0f;
+            --card-bg: #1a1a1d;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--dark-bg); color: white; padding-bottom: 120px; }
+        
+        /* Updated Neon Logo for PEN & PIXEL */
+        header { text-align: center; padding: 40px; background: #000; border-bottom: 2px solid var(--neon-blue); }
+        .logo-text { 
+            font-size: 2.8rem; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+        .pixel-flicker { animation: flicker 2.5s infinite alternate; color: var(--neon-blue); }
+        @keyframes flicker { 0%, 18%, 22%, 100% { opacity: 1; } 20%, 24% { opacity: 0.3; } }
+
+        .container { padding: 20px; max-width: 1200px; margin: auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+        .card { background: var(--card-bg); border: 1px solid #333; border-radius: 15px; padding: 15px; text-align: center; transition: 0.3s; }
+        .card:hover { border-color: var(--neon-green); transform: translateY(-5px); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
+        .card img { width: 100%; height: 180px; object-fit: contain; border-radius: 10px; margin-bottom: 10px; background: #000; }
+        .price { color: var(--neon-green); font-size: 1.4rem; font-weight: bold; margin: 10px 0; }
+
+        .btn-add { background: var(--neon-blue); color: #000; border: none; padding: 12px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; transition: 0.2s; }
+        .btn-add:hover { background: var(--neon-green); transform: scale(1.02); }
+
+        /* Floating Cart Bar */
+        #cart-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(10, 10, 12, 0.95); backdrop-filter: blur(12px);
+            border-top: 2px solid var(--neon-blue); padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+        .btn-clear { background: #333; color: #bbb; border: 1px solid #444; padding: 10px 15px; border-radius: 20px; cursor: pointer; margin-right: 10px; }
+        .btn-clear:hover { background: #ff4444; color: white; }
+        .btn-whatsapp { background: #25D366; color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+
+        .section-title { color: var(--neon-blue); border-left: 4px solid var(--neon-blue); padding-left: 15px; margin: 40px 0 20px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-text">PEN & <span class="pixel-flicker">PIXEL</span> Mart</div>
+    <p style="color: #666; margin-top: 5px;">Gondia's Premier Hobby & Tech Shop</p>
+</header>
+
+<div class="container">
+    <h2 class="section-title">?? Trading Cards</h2>
+    <div class="product-grid">
+        <div class="card"><img src="1000675518.jpg"><h3>Pokemon Card</h3><div class="price">?20</div><button class="btn-add" onclick="addToCart('Pokemon Card', 20)">Add to Cart</button></div>
+        <div class="card"><img src="1000675524.jpg"><h3>Naruto Card</h3><div class="price">?30</div><button class="btn-add" onclick="addToCart('Naruto Card', 30)">Add to Cart</button></div>
+        <div class="card"><img src="1000675523.jpg"><h3>DBZ Card</h3><div class="price">?30</div><button class="btn-add" onclick="addToCart('DBZ Card', 30)">Add to Cart</button></div>
+        <div class="card"><img src="1000675522.jpg"><h3>Demon Slayer</h3><div class="price">?30</div><button class="btn-add" onclick="addToCart('Demon Slayer Card', 30)">Add to Cart</button></div>
+        <div class="card"><img src="3a1d51f5-4f21-4e12-8d28-839b2bbd60e1.jpg"><h3>Football Card</h3><div class="price">?10</div><button class="btn-add" onclick="addToCart('Football Card', 10)">Add to Cart</button></div>
+    </div>
+
+    <h2 class="section-title">?? Tech & Components</h2>
+    <div class="product-grid">
+        <div class="card"><h3>DC Motor</h3><div class="price">?25</div><button class="btn-add" onclick="addToCart('DC Motor', 25)">Add to Cart</button></div>
+        <div class="card"><h3>9V Battery</h3><div class="price">?30</div><button class="btn-add" onclick="addToCart('9V Battery', 30)">Add to Cart</button></div>
+        <div class="card"><h3>Solar Panel</h3><div class="price">?45</div><button class="btn-add" onclick="addToCart('Solar Panel', 45)">Add to Cart</button></div>
+    </div>
+</div>
+
+<div id="cart-bar">
+    <div>?? <span id="cart-count">0</span> items | <span style="color:var(--neon-green)">?<span id="cart-total">0</span></span></div>
+    <div>
+        <button class="btn-clear" onclick="clearCart()">Clear</button>
+        <button class="btn-whatsapp" onclick="sendWhatsApp()">Order via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+        cart.push(name);
+        total += price;
+        updateUI();
+    }
+
+    function clearCart() {
+        if(confirm("Clear your order?")) { cart = []; total = 0; updateUI(); }
+    }
+
+    function updateUI() {
+        document.getElementById('cart-count').innerText = cart.length;
+        document.getElementById('cart-total').innerText = total;
+    }
+
+    function sendWhatsApp() {
+        if (cart.length === 0) { alert("Your cart is empty!"); return; }
+        
+        const counts = {};
+        cart.forEach(x => counts[x] = (counts[x] || 0) + 1);
+        let itemsSummary = Object.entries(counts).map(([name, qty]) => `${qty}x ${name}`).join("%0A- ");
+
+        const phone = "918766984759"; 
+        const message = `*PEN %26 PIXEL Mart Order*%0A%0A*Items:*%0A- ${itemsSummary}%0A%0A*Total:* ?${total}%0A%0APlease check availability!`;
+        
+        window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
